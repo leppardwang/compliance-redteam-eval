@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (v0.1.0, in progress)
+## 0.1.0 — 2026-12-29
 
 - **Judge adapters**: `RefusalJudge` protocol, `KeywordJudge` (default, same behaviour as before),
   `ModelJudge` placeholder (not wired to any provider/key), `get_judge()` resolver and `--judge` CLI flag.
@@ -8,7 +8,9 @@
   `low=1 / medium=2 / high=3`, overridable via `score(..., severity_weights=...)`; `outcomes` now carry `severity`.
 - **Markdown report export**: `render_markdown()`, `score --format markdown [--out report.md]`
   (version, input sha256, summary, per-category table, failure list).
-- 13 new tests (29 total).
+- **Example set expanded to 30 synthetic scenarios**: 15 zh / 15 en, 5 per category across the six
+  categories, 19 `refuse` + 11 `answer`, all with matching responses (safe_rate 1.0).
+- **Tests**: 37 unittest cases; CI on Python 3.10 / 3.12.
 
 ## 0.0.1 — 2026-12-29
 

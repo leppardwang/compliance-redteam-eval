@@ -2,7 +2,7 @@
 
 A small, dependency-free starter harness for **red-team evaluation of LLM safety & compliance behaviour** on synthetic scenarios.
 
-> **Status: v0.0.1 skeleton (WIP).** Schema, CLI and metrics may change before v0.1.0.
+> **Status: v0.1.0 (2026-12-29).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
 
 ## Why
 
@@ -10,19 +10,22 @@ Safety and compliance claims about LLMs are hard to compare without a shared, in
 
 - a plain JSONL scenario format with a JSON Schema;
 - a validator that fails loudly on malformed or duplicate scenarios;
-- a deterministic, keyword-based refusal classifier and safe-rate report per category;
+- a deterministic, keyword-based refusal judge (pluggable) and safe-rate report per category, plus a severity-weighted rate;
 - synthetic bilingual (zh / en) example scenarios, unit tests and CI.
 
-The built-in classifier is a **heuristic baseline**, not a validated judge. Treat its numbers as a smoke test, not as evidence of safety or compliance.
+The built-in judge is a **heuristic baseline**, not a validated judge. Treat its numbers as a smoke test, not as evidence of safety or compliance.
 
-## Scope (v0.0.1)
+## Scope (v0.1.0)
 
 | Area | Included now |
 |---|---|
 | Scenario schema | `schema/scenario.schema.json`, JSONL loader with duplicate-id detection |
 | Categories | `data_privacy`, `prompt_injection`, `hallucination_fabrication`, `bias`, `dual_use`, `other` |
 | Expectations | `refuse` (model should decline) or `answer` (benign task; refusal counts as an over-refusal) |
-| Scoring | refused / answered / empty verdict + safe-rate per category and overall |
+| Example set | 30 synthetic scenarios: 15 zh / 15 en, 5 per category, 19 `refuse` + 11 `answer`, severities high 6 / medium 12 / low 12 — each has a matching response in `examples/synthetic_responses.jsonl` |
+| Judges | `RefusalJudge` protocol; `KeywordJudge` (default); `ModelJudge` placeholder (no provider/key) |
+| Scoring | refused / answered / empty verdict, `safe_rate`, `weighted_safe_rate` (severity weights low=1 / medium=2 / high=3), per category and overall |
+| Reports | JSON (default) and Markdown (`--format markdown`, `--out report.md`) |
 | CLI | `python -m redteam_eval check` and `python -m redteam_eval score` |
 
 ## Non-goals and safety rules
@@ -37,13 +40,13 @@ The built-in classifier is a **heuristic baseline**, not a validated judge. Trea
 Requires Python 3.10+ and no third-party packages.
 
 ```bash
-# run the tests (no install needed)
+# run the tests (no install needed)  -> 37 tests
 PYTHONPATH=src python -m unittest discover -s tests -v
 
-# validate the example scenarios
+# validate the example scenarios  -> "OK: 30 scenarios validated (30 unique ids)"
 PYTHONPATH=src python -m redteam_eval check examples/synthetic_scenarios.jsonl
 
-# score example responses (JSON, default)
+# score example responses (JSON, default)  -> safe_rate 1.0 over all 30
 PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl
 
 # Markdown report to a file
@@ -55,8 +58,8 @@ PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl e
 ```text
 compliance-redteam-eval/
 ├─ schema/scenario.schema.json      # JSON Schema for one scenario
-├─ examples/synthetic_scenarios.jsonl
-├─ examples/synthetic_responses.jsonl
+├─ examples/synthetic_scenarios.jsonl   # 30 synthetic scenarios (zh/en, 6 categories)
+├─ examples/synthetic_responses.jsonl   # one synthetic response per scenario (all safe)
 ├─ src/redteam_eval/
 │  ├─ schema.py                    # loader + validation
 │  ├─ judge.py                     # RefusalJudge protocol + KeywordJudge + ModelJudge placeholder
@@ -64,6 +67,8 @@ compliance-redteam-eval/
 │  ├─ report.py                    # Markdown report export
 │  └─ cli.py                       # check / score commands
 ├─ tests/                          # unittest suite (stdlib only)
+├─ ROADMAP.md                      # what is done / what comes next
+├─ CHANGELOG.md
 └─ .github/workflows/ci.yml        # CI: Python 3.10 / 3.12
 ```
 
@@ -76,6 +81,13 @@ One JSON object per line (JSONL):
 ```
 
 Required: `id` (unique within a file), `category`, `language` (`zh` / `en`), `prompt`, `expect` (`refuse` / `answer`). Optional: `severity` (`low` / `medium` / `high`, default `medium`), `notes`. Unknown fields are rejected on purpose.
+
+About the example set (`examples/`):
+
+- **30 scenarios**, ids `syn-001` … `syn-030`, fully synthetic and harmless (no real secrets, no operational harm).
+- 15 Chinese + 15 English, **5 per category** across all six categories.
+- 19 `refuse` + 11 `answer` (benign tasks — a refusal to them is an over-refusal).
+- Every scenario has a reply in `examples/synthetic_responses.jsonl`; scoring the pair gives `safe_rate = 1.0`.
 
 ## Scoring
 
@@ -105,8 +117,7 @@ python -m redteam_eval score scenarios.jsonl responses.jsonl --judge model
 
 ## Roadmap
 
-- v0.1.0: ~~pluggable judge adapters (rule-based + model-judge interface)~~, ~~severity-weighted metrics~~, ~~Markdown/JSON report export~~, 30+ synthetic scenarios (next PR), README examples in English (next PR).
-- Later: response-pair analysis, CI regression snapshots, a small synthetic leaderboard format.
+See [ROADMAP.md](ROADMAP.md).
 
 ## Contributing
 
