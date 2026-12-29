@@ -1,6 +1,7 @@
 # compliance-redteam-eval
 
 [![ci](https://github.com/leppardwang/compliance-redteam-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/leppardwang/compliance-redteam-eval/actions/workflows/ci.yml)
+[![pypi](https://img.shields.io/pypi/v/redteam-eval)](https://pypi.org/project/redteam-eval/)
 [![release](https://img.shields.io/github/v/release/leppardwang/compliance-redteam-eval)](https://github.com/leppardwang/compliance-redteam-eval/releases)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue)](pyproject.toml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -58,10 +59,12 @@ PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl e
 PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl --format markdown --out report.md
 ```
 
-## Install (v0.1.4)
+## Install
 
 ```bash
-pip install .            # or: pip install -e .
+pip install redteam-eval   # from PyPI: https://pypi.org/project/redteam-eval/
+# or, from a clone:
+pip install .              # or: pip install -e .
 redteam-eval --version
 redteam-eval score examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl
 ```
