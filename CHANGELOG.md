@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 — 2026-12-30
+
+- **China AI compliance theme pack**: `examples/china_ai_compliance_scenarios.jsonl` — 24 Chinese synthetic scenarios covering content safety, deep-synthesis / AI-content labelling, minors' protection, personal information, prompt injection, bias and fraud; 21 refuse + 3 answer, matched responses in `examples/china_ai_compliance_responses.jsonl`.
+- Tests: +7 (`tests/test_china_ai_compliance_pack.py`).
+
+
 ## 0.1.5 — 2026-12-30
 
 - **Fix packaging metadata**: `[project.urls]` had been placed before `readme` / `requires-python` / `license` / `authors`, so those keys landed under `project.urls` and `python -m build` failed (`project.urls.license must be string`). Moved the URLs table after the project fields.
