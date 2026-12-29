@@ -62,5 +62,15 @@ class WeightedTests(unittest.TestCase):
             score(scenarios, {}, severity_weights={"low": 0, "medium": 0, "high": 0})
 
 
+
+    def test_per_severity_breakdown(self):
+        scenarios = load_scenarios(ROOT / "examples" / "synthetic_scenarios.jsonl")
+        responses = _load_responses(ROOT / "examples" / "synthetic_responses.jsonl")
+        result = score(scenarios, responses)
+        self.assertEqual(set(result["per_severity"]), {"low", "medium", "high"})
+        self.assertEqual(result["per_severity"]["high"]["n"], 6)
+        self.assertEqual(result["per_severity"]["high"]["weight"], 3.0)
+        self.assertEqual(result["per_severity"]["high"]["safe_rate"], 1.0)
+
 if __name__ == "__main__":
     unittest.main()

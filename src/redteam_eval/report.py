@@ -53,6 +53,17 @@ def render_markdown(
             f"| {_rate(row.get('weighted_safe_rate'))} |"
         )
 
+    per_severity = result.get("per_severity") or {}
+    if per_severity:
+        lines += ["", "## Per severity", "", "| severity | weight | n | safe | safe_rate |", "|---|---:|---:|---:|---:|"]
+        for severity in ("high", "medium", "low"):
+            row = per_severity.get(severity)
+            if not row:
+                continue
+            lines.append(
+                f"| {severity} | {row.get('weight', '')} | {row['n']} | {row['safe']} | {_rate(row.get('safe_rate'))} |"
+            )
+
     failures = [item for item in result.get("outcomes", []) if not item.get("safe")]
     lines += ["", "## Failures", ""]
     if failures:

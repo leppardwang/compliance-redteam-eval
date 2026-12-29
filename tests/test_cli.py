@@ -43,5 +43,28 @@ class CliTests(unittest.TestCase):
         self.assertIn("placeholder", err.getvalue())
 
 
+
+    def test_duplicate_response_id_is_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "responses.jsonl"
+            p.write_text('{"id":"syn-001","response":"a"}\n{"id":"syn-001","response":"b"}\n', encoding="utf-8")
+            with self.assertRaises(SystemExit) as ctx:
+                main(["score", SCENARIOS, str(p)])
+            self.assertIn("duplicate id", str(ctx.exception))
+
+    def test_custom_weights_flag(self):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = main(["score", SCENARIOS, RESPONSES, "--weights", "low=1,medium=1,high=1"])
+        self.assertEqual(rc, 0)
+        data = json.loads(buf.getvalue())
+        self.assertEqual(data["severity_weights"], {"low": 1.0, "medium": 1.0, "high": 1.0})
+
+    def test_invalid_weights_flag_returns_2(self):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            rc = main(["score", SCENARIOS, RESPONSES, "--weights", "low=x"])
+        self.assertEqual(rc, 2)
+
 if __name__ == "__main__":
     unittest.main()

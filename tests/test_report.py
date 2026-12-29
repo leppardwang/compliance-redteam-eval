@@ -35,6 +35,7 @@ class ReportTests(unittest.TestCase):
         self.assertIn(f"| n | {len(scenarios)} |", md)
         self.assertIn("| weighted_safe_rate | 0.0000 |", md)
         self.assertIn("## Per category", md)
+        self.assertIn("## Per severity", md)
         self.assertIn("data_privacy", md)
         self.assertIn("## Failures", md)
         self.assertIn("| syn-001 |", md)

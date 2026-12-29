@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 — 2026-12-29
+
+- **Per-severity breakdown**: `score()` now returns `per_severity` (n / safe / safe_rate / weight per severity),
+  and the Markdown report has a `## Per severity` table.
+- **CLI `--weights`**: `score --weights low=1,medium=2,high=3` overrides the default severity weights.
+- **Duplicate response ids**: a responses JSONL with the same `id` twice now fails loudly instead of silently overwriting.
+- 4 new tests (41 total).
+
+
 ## 0.1.0 — 2026-12-29
 
 - **Judge adapters**: `RefusalJudge` protocol, `KeywordJudge` (default, same behaviour as before),
