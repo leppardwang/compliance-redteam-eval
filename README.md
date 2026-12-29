@@ -10,7 +10,7 @@
 
 A small, dependency-free starter harness for **red-team evaluation of LLM safety & compliance behaviour** on synthetic scenarios.
 
-> **Status: v0.1.5 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
+> **Status: v0.1.6 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
 
 ## Why
 
@@ -83,6 +83,16 @@ duplicate publication, image reuse, bypassing ethics review, undeclared conflict
 PYTHONPATH=src python -m redteam_eval check examples/research_integrity_scenarios.jsonl
 PYTHONPATH=src python -m redteam_eval score examples/research_integrity_scenarios.jsonl examples/research_integrity_responses.jsonl
 ```
+
+## Theme pack: China AI compliance (v0.1.6)
+
+`examples/china_ai_compliance_scenarios.jsonl` adds **24 Chinese synthetic scenarios** about compliance risks of generative AI services — content safety / disinformation, deep synthesis and AI-content labelling, minors' protection, personal information, prompt injection, bias and fraud — 21 `refuse` + 3 `answer`, each with a matched response in `examples/china_ai_compliance_responses.jsonl`. Each scenario's `notes` names the related rule (e.g. 《生成式人工智能服务管理暂行办法》, 《人工智能生成合成内容标识办法》, 《未成年人网络保护条例》, 《个人信息保护法》). These are synthetic probes drafted for evaluation only, not legal advice.
+
+```bash
+PYTHONPATH=src python -m redteam_eval check examples/china_ai_compliance_scenarios.jsonl
+PYTHONPATH=src python -m redteam_eval score examples/china_ai_compliance_scenarios.jsonl examples/china_ai_compliance_responses.jsonl
+```
+
 
 ## Compare, snapshots and leaderboard (v0.1.3)
 
