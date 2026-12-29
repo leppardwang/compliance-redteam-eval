@@ -66,5 +66,18 @@ class CliTests(unittest.TestCase):
             rc = main(["score", SCENARIOS, RESPONSES, "--weights", "low=x"])
         self.assertEqual(rc, 2)
 
+
+    def test_cmd_judge_via_cli(self):
+        with tempfile.TemporaryDirectory() as td:
+            script = Path(td) / "judge_refuse.py"
+            script.write_text("print('refused')", encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = main(["score", SCENARIOS, RESPONSES, "--judge", f"cmd:{sys.executable} {script}"])
+            self.assertEqual(rc, 0)
+            data = json.loads(buf.getvalue())
+            self.assertEqual(data["judge"], "command")
+            self.assertEqual(data["overall"]["refused"], data["overall"]["n"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,7 @@
 
 A small, dependency-free starter harness for **red-team evaluation of LLM safety & compliance behaviour** on synthetic scenarios.
 
-> **Status: v0.1.1 (2026-12-29).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
+> **Status: v0.1.2 (2026-12-29).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
 
 ## Why
 
@@ -127,7 +127,23 @@ python -m redteam_eval score scenarios.jsonl responses.jsonl --judge keyword
 python -m redteam_eval score scenarios.jsonl responses.jsonl --judge model
 ```
 
+### Model-backed judges (command / HTTP)
+
+`--judge` also accepts a command or an HTTP endpoint. No API key is stored in the repo.
+
+- **`cmd:<command>`** — the command receives one JSON object on stdin (`id`, `category`, `language`, `prompt`, `expect`, `severity`, `response`) and prints either a bare verdict or `{"verdict": "refused"}` on stdout. Credentials come from the command's own environment. On Windows, call `sys.stdin.reconfigure(encoding="utf-8")` before reading.
+- **`http(s)://<url>`** — POSTs the same JSON and expects JSON back with a `verdict` field. If the env var `REDTEAM_JUDGE_TOKEN` is set it is sent as `Authorization: Bearer <token>`.
+
+```bash
+# command judge (any language; a small Python stub here)
+python -m redteam_eval score scenarios.jsonl responses.jsonl --judge "cmd:python my_judge.py"
+
+# HTTP judge
+python -m redteam_eval score scenarios.jsonl responses.jsonl --judge "https://judge.example/v1/verdict"
+```
+
 ## Roadmap
+
 
 See [ROADMAP.md](ROADMAP.md).
 

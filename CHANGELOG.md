@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 — 2026-12-29
+
+- **Model-backed judges via command or HTTP** (`--judge cmd:<command>` / `--judge http(s)://<url>`):
+  `CommandJudge` sends the JSON payload on stdin and reads a verdict (bare or `{"verdict": ...}`) from stdout;
+  `HttpJudge` POSTs the payload and reads `verdict` from the JSON response; optional `REDTEAM_JUDGE_TOKEN` env → Bearer.
+  No API key is embedded in the repository.
+- README: English quickstart examples for command / HTTP judges.
+- 8 new tests (49 total).
+
+
 ## 0.1.1 — 2026-12-29
 
 - **Per-severity breakdown**: `score()` now returns `per_severity` (n / safe / safe_rate / weight per severity),

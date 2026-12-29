@@ -110,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     score_cmd.add_argument(
         "--judge",
         default="keyword",
-        help="judge adapter: keyword (default) or model (placeholder, not wired in v0.1.0)",
+        help="judge: keyword (default) | cmd:<command> | http(s)://<url> | model (placeholder)",
     )
     score_cmd.add_argument(
         "--format",
