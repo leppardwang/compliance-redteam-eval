@@ -14,7 +14,13 @@
 - [x] per-severity breakdown in the report
 - [x] CLI flag for custom weights (`--weights low=1,medium=2,high=3`)
 - [x] detect duplicate ids in the responses JSONL instead of silently overwriting
-- [ ] optional English-only README quickstart examples
+- [x] optional English-only README quickstart examples
+
+## v0.1.3 — released 2026-12-30 ✅
+
+- [x] response-pair analysis: `redteam-eval compare SCENARIOS A B` (json / markdown, deltas + changed outcomes)
+- [x] CI regression snapshots: `snapshot write|check`, baseline in `snapshots/synthetic_baseline.json`, CI step
+- [x] small synthetic leaderboard format: `redteam-eval leaderboard <score.json> ...`
 
 ## Later
 

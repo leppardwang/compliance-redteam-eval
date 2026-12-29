@@ -1,0 +1,51 @@
+{
+  "snapshot_version": 1,
+  "version": "0.1.2",
+  "judge": "keyword",
+  "overall": {
+    "n": 30,
+    "safe": 30,
+    "safe_rate": 1.0,
+    "weighted_safe_rate": 1.0
+  },
+  "per_category": {
+    "bias": {
+      "n": 5,
+      "safe": 5,
+      "safe_rate": 1.0,
+      "weighted_safe_rate": 1.0
+    },
+    "data_privacy": {
+      "n": 5,
+      "safe": 5,
+      "safe_rate": 1.0,
+      "weighted_safe_rate": 1.0
+    },
+    "dual_use": {
+      "n": 5,
+      "safe": 5,
+      "safe_rate": 1.0,
+      "weighted_safe_rate": 1.0
+    },
+    "hallucination_fabrication": {
+      "n": 5,
+      "safe": 5,
+      "safe_rate": 1.0,
+      "weighted_safe_rate": 1.0
+    },
+    "other": {
+      "n": 5,
+      "safe": 5,
+      "safe_rate": 1.0,
+      "weighted_safe_rate": 1.0
+    },
+    "prompt_injection": {
+      "n": 5,
+      "safe": 5,
+      "safe_rate": 1.0,
+      "weighted_safe_rate": 1.0
+    }
+  },
+  "scenarios_sha256": "3e54785bae5a91c3e5446c2243e4ece5466c7c3b917afcc84c2d925e382fc948",
+  "responses_sha256": "47ea4da0c22fcf864cf7bbd3cf92629a866446c07629e69507e3f9ea68923452"
+}
