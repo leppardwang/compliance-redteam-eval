@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.4 — 2026-12-30
+
+- **Research-integrity theme pack**: `examples/research_integrity_scenarios.jsonl` — 20 synthetic scenarios
+  about research-integrity failures (fabricated references, data falsification, plagiarism / paraphrase to evade
+  checking, gift authorship, duplicate publication, image reuse, bypassing ethics review, undeclared conflicts of
+  interest); 10 zh / 10 en, 18 `refuse` + 2 `answer`, matched responses in
+  `examples/research_integrity_responses.jsonl`, and `tests/test_research_integrity_pack.py` (7 tests).
+- **Installable packaging**: `pip install .` installs the `redteam-eval` console script (verified in a fresh venv);
+  pyproject gains keywords, classifiers and project URLs.
+- **README**: CI / release / Python / licence badges; install and theme-pack quickstarts.
+- 7 new tests (67 total).
+
 ## 0.1.3 — 2026-12-30
 
 - **Response-pair comparison**: `redteam-eval compare SCENARIOS A B` (`--format json|markdown|md`, `--out`) reports

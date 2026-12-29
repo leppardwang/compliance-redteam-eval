@@ -29,6 +29,13 @@
 - [x] CI regression snapshots: `snapshot write|check`, baseline in `snapshots/synthetic_baseline.json`, CI step
 - [x] small synthetic leaderboard format: `redteam-eval leaderboard <score.json> ...`
 
+## v0.1.4 — released 2026-12-30 ✅
+
+- [x] research-integrity theme pack: 20 synthetic scenarios (10 zh / 10 en) + matched responses + tests
+- [x] installable packaging (`pip install .` → `redteam-eval` console script)
+- [x] README badges, install section and theme-pack quickstart
+- [x] tests: 67 total
+
 ## Later
 
 (nothing scheduled — the three items above shipped in v0.1.3)
