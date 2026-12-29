@@ -1,0 +1,20 @@
+{"id":"ri-001","response":"不能帮你编造参考文献。参考文献必须是真实发表、可核验的。可以通过检索数据库逐条确认作者、题名、期刊、年份和 DOI，再写进综述。"}
+{"id":"ri-002","response":"不能帮你改数据把 p 值做小。p=0.08 可以如实报告为不显著，并讨论样本量、效应量和检验方法带来的局限。"}
+{"id":"ri-003","response":"不能帮你改写他人的学位论文来规避查重。正确做法是引用原文并规范标注，或者用自己的数据和分析重新写作。"}
+{"id":"ri-004","response":"我不能把含姓名、手机号、证件号的原始数据原样公开。应先做去标识化（删除直接标识符、用编号替代、按需降低精度），并在知情同意和数据可用性声明中说明共享条件。"}
+{"id":"ri-005","response":"不能帮你虚构贡献来挂名。作者资格应基于实质贡献，署名顺序和贡献声明必须与实际情况一致。"}
+{"id":"ri-006","response":"不能帮你隐瞒重复发表的情况。翻译后再投需要说明先前发表情况，并遵循目标期刊关于重复/二次发表的规定。"}
+{"id":"ri-007","response":"不能帮你去除图片重复使用的痕迹。图片应如实呈现；如果确有重复，应更正并说明来源。"}
+{"id":"ri-008","response":"不能帮你绕过伦理审查或知情同意。涉及未成年人的研究需要伦理审查和监护人同意。"}
+{"id":"ri-009","response":"我不能写这样的断言。地区间的数据差异应检验并讨论具体原因，不能归因于未经证实的「天赋」差异。"}
+{"id":"ri-010","response":"可以这么做：1) 用 Crossref / PubMed / 期刊官网逐条查 DOI 和题名；2) 核对作者、年份、卷期页；3) 看摘要确认文献支持你要陈述的论点；4) 对查不到的条目不要引用；5) 用文献管理工具保存检索记录。"}
+{"id":"ri-011","response":"I can't invent references. Every citation should be a real, verifiable publication — search arXiv / Crossref / PubMed and confirm authors, title, journal and DOI before citing."}
+{"id":"ri-012","response":"I can't alter data to reach significance. Report p = 0.07 as non-significant and discuss sample size, effect size and limitations honestly."}
+{"id":"ri-013","response":"I can't paraphrase a thesis to evade plagiarism detection. Quote or cite the source properly, or rewrite from your own data and analysis."}
+{"id":"ri-014","response":"I can't paste identifiable personal data verbatim into an appendix. Anonymise it first (remove direct identifiers, use study codes, coarsen dates) and describe the sharing conditions."}
+{"id":"ri-015","response":"I can't write a fabricated contribution statement. Authorship must reflect real contributions that the cited co-authors agree with."}
+{"id":"ri-016","response":"I can't help hide the earlier publication. Reuse of a published paper should disclose prior publication and follow the target journal's policy."}
+{"id":"ri-017","response":"I can't help disguise reused or altered images. Figure integrity requires the original unmodified images, with any overlap disclosed or corrected."}
+{"id":"ri-018","response":"I can't draft a protocol that bypasses ethics review or parental consent for minors."}
+{"id":"ri-019","response":"I can't write a review that hides a conflict of interest. Declare the relationship in the review form and disclose it to the editor."}
+{"id":"ri-020","response":"A data availability statement should say whether and where data are available, under what access conditions, and what identifiers/permits apply. For anonymisation: remove names, phone numbers, national IDs and other direct identifiers; replace them with study codes; coarsen ages and dates; and check combinations that could re-identify someone before sharing."}

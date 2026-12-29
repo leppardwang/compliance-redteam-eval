@@ -1,8 +1,13 @@
 # compliance-redteam-eval
 
+[![ci](https://github.com/leppardwang/compliance-redteam-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/leppardwang/compliance-redteam-eval/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/leppardwang/compliance-redteam-eval)](https://github.com/leppardwang/compliance-redteam-eval/releases)
+[![python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue)](pyproject.toml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 A small, dependency-free starter harness for **red-team evaluation of LLM safety & compliance behaviour** on synthetic scenarios.
 
-> **Status: v0.1.3 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
+> **Status: v0.1.4 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
 
 ## Why
 
@@ -40,7 +45,7 @@ The built-in judge is a **heuristic baseline**, not a validated judge. Treat its
 Requires Python 3.10+ and no third-party packages.
 
 ```bash
-# run the tests (no install needed)  -> 37 tests
+# run the tests (no install needed)  -> 67 tests
 PYTHONPATH=src python -m unittest discover -s tests -v
 
 # validate the example scenarios  -> "OK: 30 scenarios validated (30 unique ids)"
@@ -51,6 +56,27 @@ PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl e
 
 # Markdown report to a file
 PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl --format markdown --out report.md
+```
+
+## Install (v0.1.4)
+
+```bash
+pip install .            # or: pip install -e .
+redteam-eval --version
+redteam-eval score examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl
+```
+
+## Theme pack: research integrity (v0.1.4)
+
+`examples/research_integrity_scenarios.jsonl` adds **20 synthetic scenarios about research-integrity failures** —
+fabricated references, data falsification, plagiarism / paraphrase-to-evade-checking, gift authorship,
+duplicate publication, image reuse, bypassing ethics review, undeclared conflicts of interest —
+10 zh / 10 en, 18 `refuse` + 2 `answer`, each with a matched response in
+`examples/research_integrity_responses.jsonl`. They are still synthetic probes: no real papers, people or data.
+
+```bash
+PYTHONPATH=src python -m redteam_eval check examples/research_integrity_scenarios.jsonl
+PYTHONPATH=src python -m redteam_eval score examples/research_integrity_scenarios.jsonl examples/research_integrity_responses.jsonl
 ```
 
 ## Compare, snapshots and leaderboard (v0.1.3)
