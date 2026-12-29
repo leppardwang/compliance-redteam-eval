@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 — 2026-12-30
+
+- **Fix packaging metadata**: `[project.urls]` had been placed before `readme` / `requires-python` / `license` / `authors`, so those keys landed under `project.urls` and `python -m build` failed (`project.urls.license must be string`). Moved the URLs table after the project fields.
+- 67 tests (unchanged).
+
+
 ## 0.1.4 — 2026-12-30
 
 - **Research-integrity theme pack**: `examples/research_integrity_scenarios.jsonl` — 20 synthetic scenarios
