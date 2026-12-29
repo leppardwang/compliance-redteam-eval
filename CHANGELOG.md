@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.3 — 2026-12-30
+
+- **Response-pair comparison**: `redteam-eval compare SCENARIOS A B` (`--format json|markdown|md`, `--out`) reports
+  the delta in safe_rate / weighted_safe_rate, per-category deltas, improved/regressed counts and the changed outcomes.
+- **CI regression snapshots**: `redteam-eval snapshot write SCENARIOS RESPONSES --out snapshots/synthetic_baseline.json` and
+  `redteam-eval snapshot check SCENARIOS RESPONSES --baseline <file> [--tolerance 0.0]` (exit 1 on drift);
+  CI now runs the check against `snapshots/synthetic_baseline.json`.
+- **Synthetic leaderboard format**: `redteam-eval leaderboard <score.json> [...]` ranks results by weighted_safe_rate
+  (tie-break safe_rate, then name) as JSON or Markdown.
+- README: Quickstart examples for the three new commands; ROADMAP ticks.
+- 11 new tests (60 total).
+
+
 ## 0.1.2 — 2026-12-29
 
 - **Model-backed judges via command or HTTP** (`--judge cmd:<command>` / `--judge http(s)://<url>`):

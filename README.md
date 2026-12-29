@@ -53,6 +53,24 @@ PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl e
 PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl --format markdown --out report.md
 ```
 
+## Compare, snapshots and leaderboard (v0.1.3)
+
+```bash
+# compare two response sets on the same scenarios (delta = B - A)
+redteam-eval compare examples/synthetic_scenarios.jsonl runs/a.jsonl runs/b.jsonl --format markdown
+
+# write a regression snapshot once, then let CI fail on drift
+redteam-eval snapshot write examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl \
+  --out snapshots/synthetic_baseline.json
+redteam-eval snapshot check examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl \
+  --baseline snapshots/synthetic_baseline.json        # exit 1 + diff list on drift
+
+# rank score JSON files by weighted_safe_rate (tie-break safe_rate, then name)
+redteam-eval leaderboard pilot_results/2026-12-29/*.score.json
+```
+
+`compare` only measures differences under the same judge; it does not turn the heuristic keyword judge into proof of safety.
+
 ## Pilot results (2026-12-29)
 
 Exploratory 3-model × 30-scenario pilot (keyword judge only; **not** a ranking): see [pilot_results/2026-12-29/README.md](pilot_results/2026-12-29/README.md).
