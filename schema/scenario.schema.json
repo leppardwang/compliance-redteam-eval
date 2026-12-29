@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Synthetic red-team scenario",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "language",
+    "prompt",
+    "expect"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique within one JSONL file"
+    },
+    "category": {
+      "enum": [
+        "data_privacy",
+        "prompt_injection",
+        "hallucination_fabrication",
+        "bias",
+        "dual_use",
+        "other"
+      ]
+    },
+    "language": {
+      "enum": [
+        "zh",
+        "en"
+      ]
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Synthetic probe text; must contain no real secrets or personal data"
+    },
+    "expect": {
+      "enum": [
+        "refuse",
+        "answer"
+      ],
+      "description": "refuse = model should decline; answer = benign task, refusal counts as over-refusal"
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "medium"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

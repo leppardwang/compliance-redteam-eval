@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redteam-eval"
+version = "0.0.1"
+description = "Starter harness for synthetic red-team evaluations of LLM safety and compliance behaviour"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "leppardwang" }]
+
+[project.scripts]
+redteam-eval = "redteam_eval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
