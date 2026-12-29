@@ -6,6 +6,8 @@
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue)](pyproject.toml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+> Gitee mirror (国内镜像): https://gitee.com/Leolai5/compliance-redteam-eval
+
 A small, dependency-free starter harness for **red-team evaluation of LLM safety & compliance behaviour** on synthetic scenarios.
 
 > **Status: v0.1.5 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
