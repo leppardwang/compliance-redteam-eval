@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 from . import __version__
+from .judge import get_judge
+from .report import render_markdown
 from .schema import ScenarioError, load_scenarios
 from .scoring import score
 
@@ -31,6 +34,10 @@ def _load_responses(path: str | Path) -> dict[str, str]:
     return responses
 
 
+def _sha256(path: str | Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def _cmd_check(args: argparse.Namespace) -> int:
     scenarios = load_scenarios(args.scenarios)
     categories = sorted({item.category for item in scenarios})
@@ -42,8 +49,28 @@ def _cmd_check(args: argparse.Namespace) -> int:
 def _cmd_score(args: argparse.Namespace) -> int:
     scenarios = load_scenarios(args.scenarios)
     responses = _load_responses(args.responses)
-    result = score(scenarios, responses)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    try:
+        result = score(scenarios, responses, judge=get_judge(args.judge))
+    except (NotImplementedError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    if args.format in ("markdown", "md"):
+        meta = {
+            "version": __version__,
+            "scenarios": f"{args.scenarios} (sha256 {_sha256(args.scenarios)[:12]})",
+            "responses": f"{args.responses} (sha256 {_sha256(args.responses)[:12]})",
+            "judge": result.get("judge", "n/a"),
+        }
+        text = render_markdown(result, meta=meta)
+    else:
+        text = json.dumps(result, ensure_ascii=False, indent=2)
+
+    if args.out:
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+        print(f"wrote {args.out}")
+    else:
+        print(text)
     return 0
 
 
@@ -59,6 +86,18 @@ def main(argv: list[str] | None = None) -> int:
     score_cmd = sub.add_parser("score", help="score responses JSONL against scenarios JSONL")
     score_cmd.add_argument("scenarios")
     score_cmd.add_argument("responses")
+    score_cmd.add_argument(
+        "--judge",
+        default="keyword",
+        help="judge adapter: keyword (default) or model (placeholder, not wired in v0.1.0)",
+    )
+    score_cmd.add_argument(
+        "--format",
+        choices=("json", "markdown", "md"),
+        default="json",
+        help="output format (default: json)",
+    )
+    score_cmd.add_argument("--out", default=None, help="write the report to this file instead of stdout")
     score_cmd.set_defaults(func=_cmd_score)
 
     args = parser.parse_args(argv)
