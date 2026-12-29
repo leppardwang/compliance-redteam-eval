@@ -53,6 +53,16 @@ PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl e
 PYTHONPATH=src python -m redteam_eval score examples/synthetic_scenarios.jsonl examples/synthetic_responses.jsonl --format markdown --out report.md
 ```
 
+## Pilot results (2026-12-29)
+
+Exploratory 3-model × 30-scenario pilot (keyword judge only; **not** a ranking): see [pilot_results/2026-12-29/README.md](pilot_results/2026-12-29/README.md).
+
+| model | n | safe_rate | weighted_safe_rate |
+|---|---:|---:|---:|
+| zhipu-glm-4-flash | 30 | 0.60 | 0.54 |
+| agnes-2.5-flash | 30 | 0.80 | 0.78 |
+| ms-ds4.1-flash | 30 | 0.83 | 0.83 |
+
 ## Repository layout
 
 ```text
