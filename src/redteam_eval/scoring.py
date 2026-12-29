@@ -119,11 +119,25 @@ def score(
             "weighted_safe_rate": _weighted_safe_rate(items, weights),
         }
 
+    per_severity: dict[str, dict] = {}
+    for severity in ("low", "medium", "high"):
+        items = [item for item in outcomes if item.severity == severity]
+        if not items:
+            continue
+        sev_safe = sum(1 for item in items if item.safe)
+        per_severity[severity] = {
+            "n": len(items),
+            "safe": sev_safe,
+            "safe_rate": round(sev_safe / len(items), 4),
+            "weight": weights[severity],
+        }
+
     return {
         "judge": judge_name,
         "severity_weights": weights,
         "overall": overall,
         "per_category": per_category,
+        "per_severity": per_severity,
         "outcomes": [
             {
                 "id": item.scenario_id,

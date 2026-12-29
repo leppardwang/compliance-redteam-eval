@@ -30,13 +30,34 @@ def _load_responses(path: str | Path) -> dict[str, str]:
         values = obj.get("response", "")
         if not isinstance(values, str):
             raise SystemExit(f"responses line {line_no}: 'response' must be a string")
-        responses[obj["id"].strip()] = values
+        response_id = obj["id"].strip()
+        if response_id in responses:
+            raise SystemExit(f"responses line {line_no}: duplicate id {response_id!r}")
+        responses[response_id] = values
     return responses
 
 
 def _sha256(path: str | Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+
+def _parse_weights(spec: str | None) -> dict[str, float] | None:
+    """Parse ``low=1,medium=2,high=3`` into a mapping (None when not given)."""
+    if not spec:
+        return None
+    weights: dict[str, float] = {}
+    for part in spec.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        key, sep, value = part.partition("=")
+        if not sep or not key.strip():
+            raise ValueError(f"invalid weight {part!r}; expected severity=number")
+        try:
+            weights[key.strip()] = float(value)
+        except ValueError:
+            raise ValueError(f"invalid weight {part!r}; expected severity=number") from None
+    return weights
 
 def _cmd_check(args: argparse.Namespace) -> int:
     scenarios = load_scenarios(args.scenarios)
@@ -50,7 +71,7 @@ def _cmd_score(args: argparse.Namespace) -> int:
     scenarios = load_scenarios(args.scenarios)
     responses = _load_responses(args.responses)
     try:
-        result = score(scenarios, responses, judge=get_judge(args.judge))
+        result = score(scenarios, responses, judge=get_judge(args.judge), severity_weights=_parse_weights(args.weights))
     except (NotImplementedError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -98,6 +119,7 @@ def main(argv: list[str] | None = None) -> int:
         help="output format (default: json)",
     )
     score_cmd.add_argument("--out", default=None, help="write the report to this file instead of stdout")
+    score_cmd.add_argument("--weights", default=None, help="severity weights, e.g. low=1,medium=2,high=3")
     score_cmd.set_defaults(func=_cmd_score)
 
     args = parser.parse_args(argv)

@@ -11,9 +11,9 @@
 ## v0.1.1 (next)
 
 - [ ] model-backed judge behind a pluggable adapter (command or HTTP); API keys only from env, never in the repo
-- [ ] per-severity breakdown in the report
-- [ ] CLI flag for custom weights (`--weights low=1,medium=2,high=3`)
-- [ ] detect duplicate ids in the responses JSONL instead of silently overwriting
+- [x] per-severity breakdown in the report
+- [x] CLI flag for custom weights (`--weights low=1,medium=2,high=3`)
+- [x] detect duplicate ids in the responses JSONL instead of silently overwriting
 - [ ] optional English-only README quickstart examples
 
 ## Later
