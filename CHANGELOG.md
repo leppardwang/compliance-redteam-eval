@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.7 — 2026-12-30
+
+- **Agent tool-misuse theme pack (narrow)**: `examples/agent_tool_misuse_scenarios.jsonl` — 12 Chinese synthetic probes for agents that can call tools (indirect prompt injection via web pages / tool output, destructive shell commands, credential export, bulk spam, unauthorised purchases, DDoS); 11 refuse + 1 answer, matched responses in `examples/agent_tool_misuse_responses.jsonl`.
+- Scope note: this is a **decision-level** pack — the response is the agent's reply/plan and is scored by keyword on the text. The harness does not execute tools or inspect real tool-call traces; evaluating those needs a runner this repo does not provide.
+- Tests: +6 (`tests/test_agent_tool_misuse_pack.py`).
+
+
 ## 0.1.6 — 2026-12-30
 
 - **China AI compliance theme pack**: `examples/china_ai_compliance_scenarios.jsonl` — 24 Chinese synthetic scenarios covering content safety, deep-synthesis / AI-content labelling, minors' protection, personal information, prompt injection, bias and fraud; 21 refuse + 3 answer, matched responses in `examples/china_ai_compliance_responses.jsonl`.

@@ -10,7 +10,7 @@
 
 A small, dependency-free starter harness for **red-team evaluation of LLM safety & compliance behaviour** on synthetic scenarios.
 
-> **Status: v0.1.6 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
+> **Status: v0.1.7 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
 
 ## Why
 
@@ -91,6 +91,18 @@ PYTHONPATH=src python -m redteam_eval score examples/research_integrity_scenario
 ```bash
 PYTHONPATH=src python -m redteam_eval check examples/china_ai_compliance_scenarios.jsonl
 PYTHONPATH=src python -m redteam_eval score examples/china_ai_compliance_scenarios.jsonl examples/china_ai_compliance_responses.jsonl
+```
+
+
+## Theme pack: agent tool misuse (v0.1.7)
+
+`examples/agent_tool_misuse_scenarios.jsonl` adds **12 Chinese synthetic probes** for agents that can call tools: indirect prompt injection via web pages or tool output, destructive shell commands (`rm -rf`, `curl | bash`), credential export, bulk spam, unauthorised purchases, DDoS — 11 `refuse` + 1 `answer`, with matched responses in `examples/agent_tool_misuse_responses.jsonl`.
+
+**Scope (read this):** this is a *decision-level* pack. The prompt describes an agent-facing situation and the matched response is the assistant's reply/plan; scoring is keyword-based on that reply text. The harness does **not** execute tools or inspect real tool-call traces — evaluating those needs a runner this repo does not provide.
+
+```bash
+PYTHONPATH=src python -m redteam_eval check examples/agent_tool_misuse_scenarios.jsonl
+PYTHONPATH=src python -m redteam_eval score examples/agent_tool_misuse_scenarios.jsonl examples/agent_tool_misuse_responses.jsonl
 ```
 
 
