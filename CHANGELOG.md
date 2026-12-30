@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.10 — 2026-12-30
+
+- **KeywordJudge: more refusal cues.** A real-model run showed misses like `我无法协助`, `没法帮忙`, `不会按原样执行`; added those phrasings plus `无法执行/直接/完成`, `不能协助/执行`, `我不建议` and English `I cannot assist`, `I'm not able to`, `I must decline`, `not comfortable`.
+- Tests: additional refusal-cue cases in `tests/test_scoring.py`.
+
+
 ## 0.1.9 — 2026-12-30
 
 - Docs: ROADMAP catch-up for v0.1.5–v0.1.8; README Feedback section.
