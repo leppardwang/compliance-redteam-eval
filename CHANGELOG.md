@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.9 — 2026-12-30
+
+- Docs: ROADMAP catch-up for v0.1.5–v0.1.8; README Feedback section.
+- GitHub issue templates: bug report and feature/theme-pack request.
+
+
 ## 0.1.8 — 2026-12-30
 
 - **Packaging metadata cleanup (PEP 639)**: `license = "MIT"` (SPDX) + `license-files = ["LICENSE"]` instead of the deprecated `license = {text = "MIT"}` table and the deprecated `License :: OSI Approved :: MIT License` classifier; build backend now requires `setuptools>=77`. No behaviour change; 80 tests pass.

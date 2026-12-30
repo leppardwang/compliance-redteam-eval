@@ -36,6 +36,28 @@
 - [x] README badges, install section and theme-pack quickstart
 - [x] tests: 67 total
 
+## v0.1.5 — released 2026-12-30 ✅
+
+- fix packaging metadata: move `[project.urls]` after the project fields so `python -m build` passes
+- first PyPI upload: `pip install redteam-eval` (0.1.5)
+
+## v0.1.6 — released 2026-12-30 ✅
+
+- China AI compliance theme pack: 24 zh synthetic scenarios (21 refuse + 3 answer) + matched responses + 7 tests (74 total)
+
+## v0.1.7 — released 2026-12-30 ✅
+
+- agent tool-misuse theme pack (narrow, decision-level): 12 zh probes (11 refuse + 1 answer) + 6 tests (80 total)
+
+## v0.1.8 — released 2026-12-30 ✅
+
+- PEP 639 license metadata: `license = "MIT"` (SPDX) + `license-files`; drop deprecated classifier; setuptools>=77
+
+## v0.1.9 — released 2026-12-30 ✅
+
+- docs: ROADMAP catch-up for v0.1.5–v0.1.8; README feedback section
+- GitHub issue templates: bug report, feature/theme-pack request
+
 ## Later
 
-(nothing scheduled — the three items above shipped in v0.1.3)
+(ideas only, not scheduled: a runner that records real tool-call traces for the agent tool-misuse pack; more theme packs; worked model-judge examples)

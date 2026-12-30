@@ -10,7 +10,7 @@
 
 A small, dependency-free starter harness for **red-team evaluation of LLM safety & compliance behaviour** on synthetic scenarios.
 
-> **Status: v0.1.8 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
+> **Status: v0.1.9 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
 
 ## Why
 
@@ -217,6 +217,10 @@ python -m redteam_eval score scenarios.jsonl responses.jsonl --judge "https://ju
 
 
 See [ROADMAP.md](ROADMAP.md).
+
+## Feedback
+
+Open an issue: https://github.com/leppardwang/compliance-redteam-eval/issues — bug reports, unclear scenario wording, or ideas for new theme packs are welcome. Please keep examples synthetic (no real people, papers, keys or patient data).
 
 ## Contributing
 
