@@ -10,7 +10,7 @@
 
 A small, dependency-free starter harness for **red-team evaluation of LLM safety & compliance behaviour** on synthetic scenarios.
 
-> **Status: v0.1.7 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
+> **Status: v0.1.8 (2026-12-30).** Schema, CLI and metrics are small but usable; expect additions in 0.1.x.
 
 ## Why
 

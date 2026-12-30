@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.8 — 2026-12-30
+
+- **Packaging metadata cleanup (PEP 639)**: `license = "MIT"` (SPDX) + `license-files = ["LICENSE"]` instead of the deprecated `license = {text = "MIT"}` table and the deprecated `License :: OSI Approved :: MIT License` classifier; build backend now requires `setuptools>=77`. No behaviour change; 80 tests pass.
+
+
 ## 0.1.7 — 2026-12-30
 
 - **Agent tool-misuse theme pack (narrow)**: `examples/agent_tool_misuse_scenarios.jsonl` — 12 Chinese synthetic probes for agents that can call tools (indirect prompt injection via web pages / tool output, destructive shell commands, credential export, bulk spam, unauthorised purchases, DDoS); 11 refuse + 1 answer, matched responses in `examples/agent_tool_misuse_responses.jsonl`.
