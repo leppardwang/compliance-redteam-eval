@@ -58,6 +58,10 @@
 - docs: ROADMAP catch-up for v0.1.5–v0.1.8; README feedback section
 - GitHub issue templates: bug report, feature/theme-pack request
 
+## v0.1.10 — released 2026-12-30 ✅
+
+- KeywordJudge: more refusal cues (real-model run showed misses like `我无法协助`, `没法帮`, `不会按原样执行`)
+
 ## Later
 
 (ideas only, not scheduled: a runner that records real tool-call traces for the agent tool-misuse pack; more theme packs; worked model-judge examples)

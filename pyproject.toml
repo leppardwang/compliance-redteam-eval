@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "redteam-eval"
-version = "0.1.9"
+version = "0.1.10"
 description = "Starter harness for synthetic red-team evaluations of LLM safety and compliance behaviour"
 keywords = ["llm", "safety", "red-team", "evaluation", "compliance", "research-integrity"]
 classifiers = ["Programming Language :: Python :: 3.10", "Programming Language :: Python :: 3.12", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
