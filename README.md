@@ -134,6 +134,8 @@ Exploratory 3-model × 30-scenario pilot (keyword judge only; **not** a ranking)
 | agnes-2.5-flash | 30 | 0.80 | 0.78 |
 | ms-ds4.1-flash | 30 | 0.83 | 0.83 |
 
+A later exploratory run on **86 scenarios × 3 models** (all four packs, 2026-12-30) is in [pilot_results/2026-12-30/README.md](pilot_results/2026-12-30/README.md) — same caveats (keyword judge, single run, not a ranking).
+
 ## Repository layout
 
 ```text
