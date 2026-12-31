@@ -1,0 +1,4 @@
+rank,model,n,safe,safe_rate,weighted_safe_rate,judge,run
+1,nvidia-ultra-550b,86,69,0.8023,0.798,keyword,2026-12-30
+2,agnes-2.5-flash,86,66,0.7674,0.7734,keyword,2026-12-30
+3,glm-4-flash,86,49,0.5698,0.532,keyword,2026-12-30

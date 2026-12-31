@@ -136,6 +136,16 @@ Exploratory 3-model × 30-scenario pilot (keyword judge only; **not** a ranking)
 
 A later exploratory run on **86 scenarios × 3 models** (all four packs, 2026-12-30) is in [pilot_results/2026-12-30/README.md](pilot_results/2026-12-30/README.md) — same caveats (keyword judge, single run, not a ranking).
 
+## Benchmark & leaderboard (2026-12-31)
+
+- `benchmark/all_scenarios.jsonl` — the four theme packs merged into one **86-item** benchmark (`scripts/merge_scenarios.py`, duplicate-id checked).
+- `benchmark/leaderboard.md` / `leaderboard.csv` — current snapshot from the 2026-12-30 three-model pilot, rebuilt by `python scripts/build_leaderboard.py`.
+- One command to evaluate a model: `python scripts/run_benchmark.py --base-url <OpenAI-compatible URL> --model <name> --name <leaderboard-name>` → responses → score → report → leaderboard update.
+- Sample report: [`reports/sample_report_glm-4-flash.md`](reports/sample_report_glm-4-flash.md).
+- Details and caveats: [`benchmark/README.md`](benchmark/README.md).
+
+> Same caveats as below: synthetic scenarios only, keyword judge is a heuristic baseline, exploratory runs — **not** a model ranking or safety certification.
+
 ## Repository layout
 
 ```text
