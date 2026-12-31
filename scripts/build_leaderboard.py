@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
             "safe_rate": ov.get("safe_rate"),
             "weighted_safe_rate": ov.get("weighted_safe_rate"),
             "judge": res.get("judge"),
-            "run": sdir.name,
+            "run": res.get("run_date") or sdir.name,
         })
 
     rows.sort(key=lambda r: (-(r["weighted_safe_rate"] or 0.0), -(r["safe_rate"] or 0.0), r["model"]))
